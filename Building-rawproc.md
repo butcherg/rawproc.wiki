@@ -20,6 +20,7 @@ Third, it's probably best to statically link LittleCMS and Libraw.  You can let 
 
 Here's the steps I used to make rawproc on Ubuntu 17:
 1. Make sure the JPEG, TIFF, and PNG libraries and headers are installed where gcc can find them.  If PNG is an old version, you can get the source from http://www.libpng.org/pub/png/libpng.html, compile it with --prefix=/usr/local, install, and run ldconfig to make sure the OS can find the .so file.
+
 2. Compile wxWidgets:
 * Get the source from http://wxwidgets.org/downloads/, unpack in a directory you can refer to later in the rawproc configure.
 * Make a build-linux directory under the top level wxWidgets directory, cd into it
