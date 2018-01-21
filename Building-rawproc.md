@@ -178,4 +178,16 @@ $ make
 
 Ta-da, wxWidgets should compile cleanly, did for me overnight.  Note no 'make install', you're going to use it in-place with wx-config.
 
-My goal is to eventually use a release source tree; when that works successfully, I'll modify these instructions accordingly
+My goal is to eventually use a release source tree; when that works successfully, I'll modify these instructions accordingly.
+
+8. And finally, rawproc:  You can git-clone the github repository to your build directory, or extract from a downloaded zip, just like wxWidgets.  Once you have that:
+
+```
+$ cd rawproc
+$ mkdir build
+$ cd build
+$ ../configure --enable-openmp --enable-optimization --with-pixeltype=half --with-wx-config=/d/Documents/rawproc7/wxWidgets/win/wx-config CPPFLAGS=-I/d/Documents/rawproc7/local/include LDFLAGS=-L/d/Documents/rawproc7/local/lib
+$ make
+```
+
+
