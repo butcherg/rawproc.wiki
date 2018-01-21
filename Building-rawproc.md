@@ -163,3 +163,19 @@ Ha, hope you were reading the above before blindly copy/pasting it.  Once you ha
 So, my approach gets wxWidgets to compile under MinGW/MSYS, just like all the other stuff above.  But even then there are a couple of glitches to work around.  First, I tried with the wxWidgets-3.1.0.tar.gz available from their download link, but there are some MinGW-oriented bugs there that have been subsequently fixed.  How I got things to work was to get the wxWidgets github master branch, git-cloning it into /d/Documents/rawproc7.  You have to have Git for Windows installed to do that; if you don't want to install that, you can get a .zip file with the tree from the wxWidgets github page and extract wxWidgets-master to /d/Documents/rawproc7.  Once you've done either, there are some special instructions for compiling straight from the git source tree you need to do, particularly copying the setup0.h to setup.h.  AND, as of this writing (1/21/2018), you'll need to edit src/expat/expat/lib/xmlparse.c, comment out line 171 as follows:
 
 `//#error memmove does not exist on this platform, nor is a suitable substitute available`
+
+Geesh.  
+
+After that, wxWidgets compiles just fine like this:
+
+```
+$ cd wxWidgets
+$ mkdir win      #yep, build/ is already taken...
+$ cd win
+$ ../configure --build=x86-winnt-mingw32 --disable-shared --disable-debug CPPFLAGS=-I/d/Documents/rawproc7/local/include LDFLAGS=-L/d/Documents/rawproc7/local/lib
+$ make
+```
+
+Ta-da, wxWidgets should compile cleanly, did for me overnight.  Note no 'make install', you're going to use it in-place with wx-config.
+
+My goal is to eventually use a release source tree; when that works successfully, I'll modify these instructions accordingly
