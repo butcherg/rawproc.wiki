@@ -71,7 +71,7 @@ A few of the switches beg explanation:
 
 In some ways, compiling for Windows is more controllable than in Linux, as you have to assemble all the libraries yourself, and don't have to worry the operating system's assemblage already installed.  But, that's a two-edged sword; You Have To Assemble All The Libraries Yourself, and getting the order and dependencies straight can be a pain.  I'm going to address two situations here: 1) MinGW/MSYS on native Windows, and 2) mingw-w64 cross-compiling on Linux.  I actually found #2 to be easier, but that's probably due to the doggy Surface 3 I used to work out #1.  Pretty much the same general approach, but I'll illustrate the differences in the ./configure commands I used to to do each.
 
-# Native MinGW/MSYS
+## Native MinGW/MSYS
 
 Firstoff, install MinGW and MSYS on your computer.  If you already have a Visual Studio environment, ignore it, sorry, took long enough to work out MinGW/MSYS.  For this missive, I used version MinGW-5.3.  MSYS will install all the POSIX-based tools you'll need to build and install all the libraries and executables; wxWidgets docs will encourage you to use their Makefile.gcc with the CMD.exe shell, but I'll describe what/how for the POSIX build, which is much more straightforward to integrate with rawproc.  You'll need to do all the following commands in a MSYS shell; what I did was to make a shortcut on my desktop to C:\MinGW\msys\1.0\msys.bat, which will open a POSIX shell window when you double-click it.
 
@@ -89,8 +89,10 @@ Under "MinGW Standard Libraries", make sure mingw-libz dev is installed.
 
 2. libjpeg: Also needed by a few of the subsequent packages.  You can use either the JPEG6b implementation released by the IJG or TurboJPEG; TurboJPEG has an advantage in it's use of a more recent autoconf for its configure script.  From the top build directory:
 
-`$ tar -xzvf libjpeg-turbo-1.5.1.tar.gz`
-`$ cd libjpeg-turbo-1.5.1`
-`$ mkdir build`
-`$ cd build`
-`$ ..configure --disable-shared --prefix=/d/Documents/rawproc7/local`
+```
+$ tar -xzvf libjpeg-turbo-1.5.1.tar.gz
+$ cd libjpeg-turbo-1.5.1
+$ mkdir build
+$ cd build
+$ ..configure --disable-shared --prefix=/d/Documents/rawproc7/local
+```
