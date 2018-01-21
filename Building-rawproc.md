@@ -89,8 +89,8 @@ Under "MinGW Standard Libraries", make sure mingw-libz dev is installed.
 
 2. libjpeg: Also needed by a few of the subsequent packages.  You can use either the JPEG6b implementation released by the IJG or TurboJPEG; TurboJPEG has an advantage in it's use of a more recent autoconf for its configure script.  From the top build directory:
 
-`$ tar -xzvf libjpeg-turbo-1.5.1.tar.gz
-$ cd libjpeg-turbo-1.5.1
-$ mkdir build
-$ cd build
-$ ..configure --disable-shared --prefix=/d/Documents/rawproc7/local`
+`$ tar -xzvf libjpeg-turbo-1.5.1.tar.gz`
+`$ cd libjpeg-turbo-1.5.1`
+`$ mkdir build`
+`$ cd build`
+`$ ..configure --disable-shared --prefix=/d/Documents/rawproc7/local`
