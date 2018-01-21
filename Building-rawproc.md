@@ -188,6 +188,11 @@ $ mkdir build
 $ cd build
 $ ../configure --enable-openmp --enable-optimization --with-pixeltype=half --with-wx-config=/d/Documents/rawproc7/wxWidgets/win/wx-config CPPFLAGS=-I/d/Documents/rawproc7/local/include LDFLAGS=-L/d/Documents/rawproc7/local/lib
 $ make
+$ make makedoc
+$ cp ../rawproc.conf .
 ```
 
+This will build img.exe and rawproc.exe in the build directory.  You can move them wherever you want, or make desktop shortcuts to them in-place.  The cp of rawproc.conf doesn't have to be done for every build; indeed, you're probably going to make changes to properties while using rawproc, and you don't want to write over them.  Also, you don't have to 'make makedoc' every time,  unless one of the files in ../doc changes.
 
+The Makefile also has 'make zip' and 'make wininstaller' targets.  The first one works in MSYS, the second one is currently configured for Wine under Linux, and also requires the Inno Installer program.  If you have Inno, you can do it by hand with the rawproc.iss file made by ../configure.
+ 
