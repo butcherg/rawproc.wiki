@@ -143,6 +143,7 @@ I did have a bit of trouble, lcms configure couldn't see libjpeg, so I used thei
 
 6. Libraw: Needs libjpeg, LittleCMS.  However, if it doesn't find LittleCMS don't worry it much, unless you want to use the Libraw/dcraw color profile capabilities other than the dcraw internal ones.  I don't use them.  Now, Libraw has two other packages containing additional demosaic routines; download them as well as the Libraw source, and unpack them as follows:
 
+```
 $ tar -xzvf LibRaw-0.18.6.tar.gz
 $ cd LibRaw-0.18.6
 $ tar -xzvf ../Libraw-demosaic-pack-GPL2-0.18.6.tar.gz
@@ -154,5 +155,6 @@ $ ../configure --disable-shared --enable-lcms --enable-openmp --disable-examples
 $ make
 $ make install
 ```
+
 Ha, hope you were reading the above before blindly copy/pasting it.  Once you have the source tree unpacked, if you want to get OpenMP to work, you'll need to edit libraw/libraw_types.h and change the "#undef LIBRAW_USE_OPENMP" to "#define LIBRAW_USE_OPENMP" at about line 69 (Libraw 0.18.6).  The developers don't allow OpenMP for any compiler/os they haven't tested, and the #undef turns it off for MinGW.  I use it, haven't properly tested it, so use at your own risk.
 
