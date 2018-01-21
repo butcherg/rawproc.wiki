@@ -87,12 +87,72 @@ Fourthoff, for MinGW on Windows you need to decide on where to put libraries so 
 
 Under "MinGW Standard Libraries", make sure mingw-libz dev is installed.
 
-2. libjpeg: Also needed by a few of the subsequent packages.  You can use either the JPEG6b implementation released by the IJG or TurboJPEG; TurboJPEG has an advantage in it's use of a more recent autoconf for its configure script.  From the top build directory:
+2. libjpeg: Also needed by a few of the subsequent packages.  You can use either the JPEG6b implementation released by the IJG or TurboJPEG; TurboJPEG has an advantage in it's use of a more recent autoconf for its configure script.  Once you have the source package, from the top build directory:
 
 ```
 $ tar -xzvf libjpeg-turbo-1.5.1.tar.gz
 $ cd libjpeg-turbo-1.5.1
 $ mkdir build
 $ cd build
-$ ..configure --disable-shared --prefix=/d/Documents/rawproc7/local
+$ ../configure --disable-shared --prefix=/d/Documents/rawproc7/local
+$ make
+$ make install
 ```
+This'll put the headers and libraries in the /d/Documents/rawproc7/local/include and /d/Documents/rawproc7/local/lib directories, respectively.
+
+3. libtiff: Needs to see libz and libjpeg, so to its configure we're going to add CPPFLAGS= and LDFLAGS= to point to the local/ directory where we're installing stuff.  Get the tiff source package, and do this:
+
+```
+$ tar -xzvf tiff-4.0.9.tar.gz
+$ cd tiff-4.0.9
+$ mkdir win    #tiff already has a build directory...
+$ cd win
+$ ../configure --disable-shared --prefix=/d/Documents/rawproc7/local CPPFLAGS=-I/d/Documents/rawproc7/local/include LDFLAGS=-L/d/Documents/rawproc7/local/lib
+$ make
+$ make install
+```
+Same result as for libjpeg, but note as ../configure runs, it finds libz and libjpeg using the CPPFLAGS and LDFLAGS -I and -L paths.  You can even copy/paste this --prefix/CPPFLAGS/LDFLAGS part of the ../configure line, because we'll use it a lot in the subsequent builds.
+
+4. libpng: Needs libz.
+
+```
+$ tar -xzvf libpng-1.6.34.tar.gz
+$ cd libpng-1.6.34
+$ mkdir build
+$ cd build
+$ ../configure --disable-shared --enable-hardware-optimizations --prefix=/d/Documents/rawproc7/local CPPFLAGS=-I/d/Documents/rawproc7/local/include LDFLAGS=-L/d/Documents/rawproc7/local/lib
+$ make
+$ make install
+```
+
+TIFF loading and saving can take a while, so I included --enable-hardware-optimizations.  I haven't tested it, however.  Note the rest of the ../configure, starting to see the pattern?
+
+5. LittleCMS2: Needs libjpeg.
+
+```
+$ tar -xzvf lcms2-2.9.tar.gz
+$ cd lcms2-2.9
+$ mkdir build
+$ cd build
+$ ../configure --disable-shared --prefix=/d/Documents/rawproc7/local CPPFLAGS=-I/d/Documents/rawproc7/local/include LDFLAGS=-L/d/Documents/rawproc7/local/lib
+$ make
+$ make install
+```
+
+I did have a bit of trouble, lcms configure couldn't see libjpeg, so I used their --with-jpeg= switch to point to the /d/Documents/rawproc7/local/lib library.  Try it without first, it may be something I was doing.
+
+6. Libraw: Needs libjpeg, LittleCMS.  However, if it doesn't find LittleCMS don't worry it much, unless you want to use the Libraw/dcraw color profile capabilities other than the dcraw internal ones.  I don't use them.  Now, Libraw has two other packages containing additional demosaic routines; download them as well as the Libraw source, and unpack them as follows:
+
+$ tar -xzvf LibRaw-0.18.6.tar.gz
+$ cd LibRaw-0.18.6
+$ tar -xzvf ../Libraw-demosaic-pack-GPL2-0.18.6.tar.gz
+$ tar -xzvf ../Libraw-demosaic-pack-GPL3-0.18.6.tar.gz
+$ #See below before building...
+$ mkdir build
+$ cd build
+$ ../configure --disable-shared --enable-lcms --enable-openmp --disable-examples --prefix=/d/Documents/rawproc7/local CPPFLAGS="-I/d/Documents/rawproc7/local/include -DLIBRAW_NODLL" LDFLAGS=-L/d/Documents/rawproc7/local/lib
+$ make
+$ make install
+```
+Ha, hope you were reading the above before blindly copy/pasting it.  Once you have the source tree unpacked, if you want to get OpenMP to work, you'll need to edit libraw/libraw_types.h and change the "#undef LIBRAW_USE_OPENMP" to "#define LIBRAW_USE_OPENMP" at about line 69 (Libraw 0.18.6).  The developers don't allow OpenMP for any compiler/os they haven't tested, and the #undef turns it off for MinGW.  I use it, haven't properly tested it, so use at your own risk.
+
