@@ -196,3 +196,6 @@ This will build img.exe and rawproc.exe in the build directory.  You can move th
 
 The Makefile also has 'make zip' and 'make wininstaller' targets.  The first one works in MSYS, the second one is currently configured for Wine under Linux, and also requires the Inno Installer program.  If you have Inno, you can do it by hand with the rawproc.iss file made by ../configure.
  
+## mingw-w64 Cross-Compiling On Linux
+
+(under construction, but looks a lot like doing the native MinGW/MSYS above)
