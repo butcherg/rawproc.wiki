@@ -69,5 +69,28 @@ A few of the switches beg explanation:
 
 # Windows
 
-(Under construction...)
+In some ways, compiling for Windows is more controllable than in Linux, as you have to assemble all the libraries yourself, and don't have to worry the operating system's assemblage already installed.  But, that's a two-edged sword; You Have To Assemble All The Libraries Yourself, and getting the order and dependencies straight can be a pain.  I'm going to address two situations here: 1) MinGW/MSYS on native Windows, and 2) mingw-w64 cross-compiling on Linux.  I actually found #2 to be easier, but that's probably due to the doggy Surface 3 I used to work out #1.  Pretty much the same general approach, but I'll illustrate the differences in the ./configure commands I used to to do each.
 
+# Native MinGW/MSYS
+
+Firstoff, install MinGW and MSYS on your computer.  If you already have a Visual Studio environment, ignore it, sorry, took long enough to work out MinGW/MSYS.  For this missive, I used version MinGW-5.3.  MSYS will install all the POSIX-based tools you'll need to build and install all the libraries and executables; wxWidgets docs will encourage you to use their Makefile.gcc with the CMD.exe shell, but I'll describe what/how for the POSIX build, which is much more straightforward to integrate with rawproc.  You'll need to do all the following commands in a MSYS shell; what I did was to make a shortcut on my desktop to C:\MinGW\msys\1.0\msys.bat, which will open a POSIX shell window when you double-click it.
+
+Secondoff, the order you build the libraries is important, due to the dependencies some of them have on the others.  Gotta make sure libzip is there before libpng, for instance.  Generally, the configure scripts will tell you if anything is missing, but in one case, Libraw's dependency on LittleCMS is checked with pkgconfig, which I haven't yet gotten to work in the MinGW/MSYS environment, so you won't get Libraw to work with it here.  I hate dangling things like this, so I'll eventually figure it out.  Okay, here we go...
+
+Thirdoff, you need to consider a build organization approach.  For building, I'm organizing by rawproc version, so I do all my building under a corresponding directory, for this example /d/Documents/rawproc7.  Note the MSYS path conventions, e.g., /d/ for the Windows D:\ drive.  In that directory, I unpack or git clone all the libraries as well as rawproc.  One of the advantages of this is the ability to use relative paths to things in a way that'll let you drag things around the directory structure if you feel the need.  However, I'm going to use absolute paths below for clarity.   
+
+Fourthoff, for MinGW on Windows you need to decide on where to put libraries so your subsequent builds can find them.  You could just install them in the root MinGW lib and include directories along with everything else gcc needs, but I don't recommend it as that approach locks you into particular library versions for any other things you might want to compile.  What I do here is to create a local/ directory under my build directory, and --prefix= to it in the configures.  So, you'll see a --prefix=/d/Documents/rawproc7/local in almost all the ../configure invocations below.  Really, doing it this way makes the build a lot cleaner.  Okay, here we go...
+
+1. libz: Needed by quite a few of the subsequent packages, so it gets installed first.  Actually, the MinGW/MSYS environment will let you install it to the MinGW root, and that's the easiest way to do this.  MinGW comes with a GUI package manager, which you can run from the MSYS shell:
+
+`$ mingw-get`
+
+Under "MinGW Standard Libraries", make sure mingw-libz dev is installed.
+
+2. libjpeg: Also needed by a few of the subsequent packages.  You can use either the JPEG6b implementation released by the IJG or TurboJPEG; TurboJPEG has an advantage in it's use of a more recent autoconf for its configure script.  From the top build directory:
+
+`$ tar -xzvf libjpeg-turbo-1.5.1.tar.gz
+$ cd libjpeg-turbo-1.5.1
+$ mkdir build
+$ cd build
+$ ..configure --disable-shared --prefix=/d/Documents/rawproc7/local`
