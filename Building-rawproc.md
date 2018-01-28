@@ -216,3 +216,15 @@ libtiff:
 libpng:
 `../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --disable-shared`
 
+LittleCMS2
+`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32`
+
+LibRaw:
+`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --enable-openmp --enable-lcms --disable-jpeg --disable-jasper --disable-shared --disable-examples CXXFLAGS=-DLIBRAW_NODLL`
+
+wxWidgets:
+`../configure --disable-debug_flag --disable-shared --host=i686-w64-mingw32 --build=x86_64-linux-gnu`
+
+rawproc:
+`../configure --enable-openmp --enable-optimization --with-pixtype=half --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --with-wx-config=/home/glenn/ImageStuff/wxWidgets-3.1.0/build-win32/wx-config
+`
