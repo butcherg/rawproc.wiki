@@ -204,7 +204,7 @@ gaaned92 at pixls.us pointed out that MSYS2 had all the dependencies, so I gave 
 
 I found this approach to win32 builds to be the easiest, ironically.  I had to build all the prerequisites, but the Linux-hosted tools worked as well on these builds as with the native Linux build.  I installed each library to the respective /usr/arch/lib directories along with all the other arch libraries, so no -I/-L path shenanigans.
 
-After installing mingw-w64 in Ubuntu, here are the ../configure command lines for each library and rawproc:
+After installing mingw-w64 in Ubuntu, here are the ../configure command lines for each library and rawproc. Go to each library/application source tree, make a build-arch directory, cd to it, run the appropriate ../configure, then make, and finally sudo make install.  Note the --prefix, that'll point the install to the correct directory.  The --host provides the architecture, i686-w64-mingw32 specifies the 32-bit compiler
 
 ### 32-bit:
 libjpeg-turbo: 
@@ -228,3 +228,6 @@ wxWidgets:
 rawproc:
 `../configure --enable-openmp --enable-optimization --with-pixtype=half --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --with-wx-config=/home/glenn/ImageStuff/wxWidgets-3.1.0/build-win32/wx-config
 `
+
+### 64-bit
+Same as 32-bit, except replace --host= with --host=x86_64-w64-mingw32
