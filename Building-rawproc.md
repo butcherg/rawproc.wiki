@@ -195,7 +195,24 @@ $ cp ../rawproc.conf .
 This will build img.exe and rawproc.exe in the build directory.  You can move them wherever you want, or make desktop shortcuts to them in-place.  The cp of rawproc.conf doesn't have to be done for every build; indeed, you're probably going to make changes to properties while using rawproc, and you don't want to write over them.  Also, you don't have to 'make makedoc' every time,  unless one of the files in ../doc changes.
 
 The Makefile also has 'make zip' and 'make wininstaller' targets.  The first one works in MSYS, the second one is currently configured for Wine under Linux, and also requires the Inno Installer program.  If you have Inno, you can do it by hand with the rawproc.iss file made by ../configure.
+
+## MSYS2
+
+gaaned92 at pixls.us pointed out that MSYS2 had all the dependencies, so I gave it a try.  As of 1/27/2018, it has good versions of all but wxWidgets, 3.0.1 vs the 3.1.1 rawproc needs.  The build attempt also exposed problems with the MSYS LIbraw package.  Also, it took a bit of work to assemble all the utility software needed to build, including the compiler.  After all that, I got rawproc to build with only Libraw and wxWidgets hand-compiles.  The added benefit was the 64bit compile with mingw64.
  
 ## mingw-w64 Cross-Compiling On Linux
 
-(under construction, but looks a lot like doing the native MinGW/MSYS above)
+I found this approach to win32 builds to be the easiest, ironically.  I had to build all the prerequisites, but the Linux-hosted tools worked as well on these builds as with the native Linux build.  I installed each library to the respective /usr/arch/lib directories along with all the other arch libraries, so no -I/-L path shenanigans.
+
+After installing mingw-w64 in Ubuntu, here are the ../configure command lines for each library and rawproc:
+
+### 32-bit:
+libjpeg-turbo: 
+`../configure --with-jpeg7 --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32`
+
+libtiff:
+`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32`
+
+libpng:
+`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --disable-shared`
+
