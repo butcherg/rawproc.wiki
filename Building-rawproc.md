@@ -55,6 +55,7 @@ A few of the switches beg explanation:
 
 
 # Windows
+_Note: Scroll down to the MSYS2 section.  A lot easier to do than this, but I'm leaving it in for reference for the time being..._
 
 In some ways, compiling for Windows is more controllable than in Linux, as you have to assemble all the libraries yourself, and don't have to worry the operating system's assemblage already installed.  But, that's a two-edged sword; You Have To Assemble All The Libraries Yourself, and getting the order and dependencies straight can be a pain.  I'm going to address two situations here: 1) MinGW/MSYS on native Windows, and 2) mingw-w64 cross-compiling on Linux.  I actually found #2 to be easier, but that's probably due to the doggy Surface 3 I used to work out #1.  Pretty much the same general approach, but I'll illustrate the differences in the ./configure commands I used to to do each.
 
