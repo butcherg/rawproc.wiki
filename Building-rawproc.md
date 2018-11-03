@@ -6,10 +6,10 @@ I'll describe the Linux and Windows situations separately.  As of 0.6.2, the aut
 rawproc requires the following libraries:
 * JPEG: libjpeg, 6b or better.  TurboJPEG will also work.
 * TIFF: libtiff, 4.0.6 or better.
-* PNG: libpng, right now 1.6.34 is tested, but earlier will probably work.  How much earlier is up to speculation...
-* wxWidgets: 3.1 is required, rawproc depends on some of its file handling routines.
+* PNG: libpng, right now 1.6.34 is tested, needs to be this or better to handle the new PNG EXIF specification.
+* wxWidgets: 3.1.1 is required, rawproc depends on some of its file handling routines.
 * LittleCMS2: liblcms2, 2.8 works,but 2.9 is now available
-* LibRaw: libraw, most rawproc development was done with 0.17, but 0.18.6 is now available.  If you want to keep up with new cameras, you'll need to set up to compile this one regularly.
+* LibRaw: libraw, most rawproc development was done with 0.17, but 0.18.6 is now available.  If you want to keep up with new cameras, you'll need to set up to compile this one regularly. Of note is that the current release, 0.19, no longer includes the GPL2/3 demosaic packs, so I've turned off the raw parameters exposed by those routines.  You can re-insert them for compiling by including -DOLD_LIBRAW in your CXXFLAGS variable on the ./configure command line, e.g., CXXFLAGS=-DOLD_LIBRAW
 
 # Linux
 First, its significant to note that most Linux flavors have some version of libjpeg, libtiff, and libpng that will probably work.  Further, wxWidgets also depends on these three libraries, so it's probably easiest to just use the OS libraries for both wxwidgets and rawproc.  You'll probably need to install the -dev packages to make the header files available.  The problem child will likely be libpng, as its API has changed with almost every major release, and some OSs don't use the latest version (Ubuntu 16.04, for instance, uses version 1.2, which rawproc's PNG reader/writer isn't programmed for)
