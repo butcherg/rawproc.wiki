@@ -198,36 +198,8 @@ The Makefile also has 'make zip' and 'make wininstaller' targets.  The first one
 
 ## MSYS2
 
-gaaned92 at pixls.us pointed out that MSYS2 had all the dependencies, so I gave it a try.  As of 1/27/2018, it has good versions of all but wxWidgets, 3.0.1 vs the 3.1.1 rawproc needs.  The build attempt also exposed problems with the MSYS LIbraw package.  Also, it took a bit of work to assemble all the utility software needed to build, including the compiler.  After all that, I got rawproc to build with only Libraw and wxWidgets hand-compiles.  The added benefit was the 64bit compile with mingw64.
+gaaned92 at pixls.us pointed out that MSYS2 had all the dependencies, so I gave it a try.  As of 11/3/2018, it has good versions of all but wxWidgets, 3.0.1 vs the 3.1.1 rawproc needs.  The build attempt also exposed problems with the MSYS Libraw package.  So, pacman -S for libjpeg, libpng, libtiff, lcms2, and lensfun, build wxWidgets and LibRaw for static linking.
  
-## mingw-w64 Cross-Compiling On Linux
+## mingw-w64 Cross-Compiling On Linux using mxe
 
-I found this approach to win32 builds to be the easiest, ironically.  I had to build all the prerequisites, but the Linux-hosted tools worked as well on these builds as with the native Linux build.  I installed each library to the respective /usr/arch/lib directories along with all the other arch libraries, so no -I/-L path shenanigans.
-
-After installing mingw-w64 in Ubuntu, here are the ../configure command lines for each library and rawproc. Go to each library/application source tree, make a build-arch directory, cd to it, run the appropriate ../configure, then make, and finally sudo make install.  Note the --prefix, that'll point the install to the correct directory.  The --host provides the architecture, i686-w64-mingw32 specifies the 32-bit compiler
-
-### 32-bit:
-libjpeg-turbo: 
-`../configure --with-jpeg7 --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32`
-
-libtiff:
-`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32`
-
-libpng:
-`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --disable-shared`
-
-LittleCMS2
-`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32`
-
-LibRaw:
-`../configure --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --enable-openmp --enable-lcms --disable-jpeg --disable-jasper --disable-shared --disable-examples CXXFLAGS=-DLIBRAW_NODLL`
-
-wxWidgets:
-`../configure --disable-debug_flag --disable-shared --host=i686-w64-mingw32 --build=x86_64-linux-gnu`
-
-rawproc:
-`../configure --enable-openmp --enable-optimization --with-pixtype=half --prefix=/usr/i686-w64-mingw32 --build=x86_64-linux-gnu --host=i686-w64-mingw32 --with-wx-config=/home/glenn/ImageStuff/wxWidgets-3.1.0/build-win32/wx-config
-`
-
-### 64-bit
-Same as 32-bit, except replace --host= with --host=x86_64-w64-mingw32
+This is the build system I use to compile the Windows architecture binaries releases. The website is at mxe.cc.  The only drawback is the age of the compiler, 5.1 at this writing.    Follow their instructions to make gcc, jpeg, png, tiff, lcms2, and lensfun statically, and use their instructions to compile wxWidgets and LibRaw with the --host parameter to configure.  Works like a charm. 
