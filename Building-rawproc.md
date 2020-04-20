@@ -186,7 +186,70 @@ The Makefile also has 'make zip' and 'make wininstaller' targets.  The first one
 
 ## MSYS2
 
-gaaned92 at pixls.us pointed out that MSYS2 had all the dependencies, so I gave it a try.  As of 11/3/2018, it has good versions of all but wxWidgets, 3.0.1 vs the 3.1.1 rawproc needs.  The build attempt also exposed problems with the MSYS Libraw package.  So, pacman -S for libjpeg, libpng, libtiff, lcms2, and lensfun, build wxWidgets and LibRaw for static linking.
+This is the environment I use on my personal Windows machines.  To start you need a MSYS2 environment that has the GCC C++ compiler, I'll leave that to you to figure out at https://msys2.org.
+
+1. Install required build support:
+```
+$ pacman -S msys/make mingw-w64-x86_64-make mingw-w64-x86_64-cmake autoconf automake-wrapper 
+```
+I had to install these at various points, but some were due to alternative paths I later abandoned. YMMV...
+   * bzip2 1.0.8-2
+   * git 2.26.1-1
+   * glib2-devel 2.54.3-3
+   * gzip 1.10-1
+   * msys2-runtime-devel 3.0.7-6
+   * zip 3.0-3
+
+2. Install rawproc prerequisites:
+
+```
+$ pacman -S mingw-w64-x86_64-lcms2  mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libpng mingw-w64-x86_64-libraw mingw-w64-x86_64-libtiff 
+```
+
+3. Build and install lensfun, librtprocess, and wxWidgets.  The lensfun package in MSYS2 is version 0.3.95, which is not stable, so these instructions will get you 0.3.2.  librtprocess isn't packaged in any distro yet. wxWidgets in MSYS2 is 3.0.2, rawproc uses functions in 3.1.3. I recommend building all three statically.
+
+Lensfun:
+```
+$ git clone https://github.com/lensfun/lensfun.git
+$ mkdir build && cd build
+$ cmake -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX="$MSYSTEM_PREFIX" -DBUILD_STATIC=ON ..
+$ make
+$ make install
+```
+
+librtprocess:
+```
+$ git clone https://github.com/CarVac/librtprocess.git
+$ mkdir build && cd build
+$ cmake -G "MSYS Makefiles" -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="$MSYSTEM_PREFIX" -DCMAKE_BUILD_TYPE="Release" ..
+$ make
+$ make install
+```
+
+wxWidgets:
+```
+$ wget https://github.com/wxWidgets/wxWidgets/releases/download/v3.1.3/wxWidgets-3.1.3.tar.bz2
+$ tar -xjvf wxWidgets-3.1.3.tar.bz2
+$ cd wxWidgets-3.1.3 && mkdir build-win && cd build-win
+$ ..configure --enable-unicode --disable-shared --disable-debug
+$ make
+(no make install, wxWidgets lets you link in-place...)
+```
+
+4. Build rawproc:
+
+```
+$ git clone https://github.com/butcherg/rawproc.git
+$ cd rawproc
+$ aclocal
+$ autoconf
+$ automake --add-missing
+$ mkdir build && cd build
+$  ../configure --enable-librtprocess --enable-lensfun --enable-lensfunupdate --enable-openmp --with-wx-config=/home/<you>/wxWidgets-3.1.3/build-win/wx-config CXXFlags=-O3 LIBS="-llzma -lzstd -ljasper -lglib-2.0 -lregex"
+$ make`
+```
+
+From here, you can make install; I just make desktop shortcuts to src/rawproc.exe. You'll need to put c:\msys2\mingw64\bin and c:\msys2\mingw64\lib in your PATH environment variable so the rawproc executable can find a few libraries.
  
 ## mingw-w64 Cross-Compiling On Linux using mxe
 
